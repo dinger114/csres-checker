@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    ignore:
+      # TS 7 破坏了 ts-api-utils / @typescript-eslint 依赖的内部 API，等上游适配前只收 5.x
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
     groups:
       # 运行时依赖升级合并为一个 PR
       runtime-deps:
